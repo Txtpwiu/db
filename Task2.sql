@@ -104,3 +104,10 @@ INSERT INTO readers (full_name, telephone)
 
 DELETE FROM readers
 WHERE reader_id = 5;
+
+
+-- SELECT *
+-- FROM products
+-- WHERE price > 30000
+-- order by price desc
+
