@@ -1,0 +1,91 @@
+--1
+Select full_name,order_date
+FROM Customers
+JOIN Orders
+ON Customers.customer_id = Orders.customer_id;
+
+--2
+SELECT product_name,order_id
+FROM Products
+JOIN Order_Items
+ON   Products.product_id = Order_Items.product_id;
+
+--3
+SELECT full_name, product_name
+FROM Customers
+JOIN Orders
+ON  Customers.customer_id = Orders.customer_id
+JOIN Order_Items 
+ON Orders.order_id = Order_Items.order_id
+JOIN Products
+ON Order_Items.product_id = Products.product_id;
+
+--4
+SELECT product_name, quantity 
+FROM Products
+LEFT JOIN Order_Items
+ON  Products.product_id = Order_Items.product_id;
+
+--5
+SELECT order_id, full_name
+FROM Orders
+LEFT JOIN Customers 
+ON Orders.customer_id = Customers.customer_id;
+
+--6
+SELECT full_name, SUM(quantity)
+FROM Customers
+LEFT JOIN Orders
+ON Customers.customer_id = Orders.customer_id
+JOIN Order_Items
+ON Orders.order_id = Order_Items.order_id
+GROUP BY full_name
+HAVING SUM(quantity)>0;
+
+--7
+SELECT product_name, COUNT(quantity)
+FROM Products
+LEFT JOIN Order_Items
+ON Products.product_id = Order_Items.product_id
+GROUP BY product_name
+HAVING COUNT(quantity)>0;
+
+--8
+SELECT full_name, product_name, SUM(quantity)
+FROM Customers
+JOIN Orders
+ON Customers.customer_id = Orders.customer_id
+JOIN Order_Items
+ON Orders.order_id = Order_Items.order_id
+JOIN Products
+ON Order_Items.product_id = Products.product_id
+WHERE category = 'Электроника'
+GROUP BY full_name, product_name;
+
+
+--9
+SELECT full_name, product_name, SUM(price_per_unit)
+FROM Customers
+JOIN Orders
+ON Customers.customer_id = Orders.customer_id 
+JOIN Order_Items
+ON Orders.order_id = Order_Items.order_id
+JOIN Products
+ON Order_Items.product_id = Products.product_id
+GROUP BY full_name, product_name
+
+--10
+SELECT product_name, COUNT(order_id)
+FROM Products
+LEFT JOIN Order_Items
+ON Products.product_id = Order_Items.product_id
+GROUP BY product_name;
+
+--11
+SELECT full_name, COALESCE((SUM(price_per_unit*quantity)),0) -- COALESCE используется для замены NULL на какое то значение
+FROM Customers
+LEFT JOIN Orders 
+ON Customers.customer_id = Orders.customer_id
+LEFT JOIN Order_Items
+ON Orders.order_id = Order_Items.order_id
+GROUP BY full_name;
